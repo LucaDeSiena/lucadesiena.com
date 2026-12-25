@@ -1,12 +1,12 @@
 /* Luca De Siena — personal academic site */
 :root {
-  --ink: #1d1b1a;
-  --ink-soft: #55504c;
-  --paper: #fbfaf8;
-  --rule: #e4dfd9;
-  --lava: #c2410c;
-  --lava-dark: #9a3412;
-  --night: #1f1a17;
+  --ink: #ece8e4;
+  --ink-soft: #a8a19a;
+  --paper: #000;
+  --rule: #2b2724;
+  --lava: #fdba74;
+  --lava-dark: #f97316;
+  --night: #0e0d0c;
   --max: 1080px;
   --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
   --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
@@ -31,7 +31,7 @@ a:hover { color: var(--lava); }
 /* Header */
 .site-header {
   position: sticky; top: 0; z-index: 10;
-  background: rgba(251, 250, 248, 0.94);
+  background: rgba(0, 0, 0, 0.88);
   backdrop-filter: blur(6px);
   border-bottom: 1px solid var(--rule);
 }
@@ -56,8 +56,8 @@ a:hover { color: var(--lava); }
   display: inline-block; padding: 0.55rem 1.1rem; border-radius: 4px;
   border: 1px solid var(--lava-dark); text-decoration: none; font-size: 0.95rem;
 }
-.btn.primary { background: var(--lava-dark); color: #fff; }
-.btn.primary:hover { background: var(--lava); color: #fff; }
+.btn.primary { background: #c2410c; border-color: #c2410c; color: #fff; }
+.btn.primary:hover { background: #ea580c; border-color: #ea580c; color: #fff; }
 .profiles { display: flex; gap: 1rem; flex-wrap: wrap; margin-top: 1.5rem; font-size: 0.9rem; }
 .profiles a { color: var(--ink-soft); }
 
@@ -126,7 +126,7 @@ body { overflow-wrap: break-word; }
 .waves img { width: 100%; }
 .waves-title {
   position: absolute; left: 50%; bottom: 9%; transform: translateX(-50%);
-  background: rgba(255,255,255,0.92); padding: 0.2rem 1rem; white-space: nowrap;
+  background: rgba(0,0,0,0.85); padding: 0.2rem 1rem; white-space: nowrap;
   display: flex; align-items: baseline; gap: 0.6rem;
 }
 .waves-title .big { font-family: "Courier New", Courier, monospace; font-weight: 700; font-size: clamp(1.4rem, 4vw, 2.6rem); color: var(--lava-dark); }
@@ -138,7 +138,7 @@ body { overflow-wrap: break-word; }
 .rays .yr {
   position: absolute; font-family: var(--serif); font-size: clamp(1.2rem, 3vw, 2rem);
   color: var(--ink); text-decoration: underline; text-underline-offset: 3px;
-  text-shadow: 0 0 4px #fff, 0 0 8px #fff, 0 0 12px #fff; line-height: 1;
+  text-shadow: 0 0 4px #000, 0 0 8px #000, 0 0 12px #000; line-height: 1;
 }
 .rays .yr.bold { font-weight: 700; }
 .rays .yr.script { font-style: italic; font-size: clamp(1.5rem, 4vw, 2.6rem); }
@@ -146,4 +146,16 @@ body { overflow-wrap: break-word; }
 .murat-title { font-family: var(--serif); font-style: italic; font-size: 2.4rem; color: var(--lava-dark); text-decoration: underline; text-underline-offset: 6px; }
 @media (max-width: 760px) { .work-grid { grid-template-columns: 1fr; } }
 
-.waves img, .rays img { mix-blend-mode: multiply; }
+.waves img, .rays img { filter: invert(1); mix-blend-mode: lighten; }
+
+/* Dark theme extras */
+html { color-scheme: dark; }
+.brand { display: inline-flex; align-items: center; gap: 0.6rem; }
+.brand img { height: 46px; width: auto; }
+.site-header .wrap { min-height: 4.25rem; }
+.highlight img { border-radius: 4px; }
+.footer-logo { display: flex; align-items: center; gap: 1.5rem; }
+.footer-logo .logo { height: 56px; }
+.title-row { display: flex; align-items: center; gap: 1.5rem; margin-bottom: 1rem; }
+.hero-logo { height: 130px; width: auto; flex: none; }
+@media (max-width: 760px) { .hero-logo { height: 90px; } }
