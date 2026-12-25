@@ -120,3 +120,30 @@ body { overflow-wrap: break-word; }
   .site-header { position: static; }
   .nav { gap: 0.9rem; font-size: 0.9rem; }
 }
+
+/* Published Work (waveforms + rays) */
+.waves { position: relative; display: block; max-width: 900px; margin: 0 auto 3rem; text-decoration: none; }
+.waves img { width: 100%; }
+.waves-title {
+  position: absolute; left: 50%; bottom: 9%; transform: translateX(-50%);
+  background: rgba(255,255,255,0.92); padding: 0.2rem 1rem; white-space: nowrap;
+  display: flex; align-items: baseline; gap: 0.6rem;
+}
+.waves-title .big { font-family: "Courier New", Courier, monospace; font-weight: 700; font-size: clamp(1.4rem, 4vw, 2.6rem); color: var(--lava-dark); }
+.waves-title .small { color: var(--lava-dark); font-size: clamp(0.8rem, 1.6vw, 1.05rem); }
+.waves:hover .big { color: var(--lava); }
+.work-grid { display: grid; grid-template-columns: 1.2fr 1fr; gap: 3rem; align-items: center; }
+.rays { position: relative; padding: 2rem 0 2.5rem; }
+.rays img { width: 100%; }
+.rays .yr {
+  position: absolute; font-family: var(--serif); font-size: clamp(1.2rem, 3vw, 2rem);
+  color: var(--ink); text-decoration: underline; text-underline-offset: 3px;
+  text-shadow: 0 0 4px #fff, 0 0 8px #fff, 0 0 12px #fff; line-height: 1;
+}
+.rays .yr.bold { font-weight: 700; }
+.rays .yr.script { font-style: italic; font-size: clamp(1.5rem, 4vw, 2.6rem); }
+.rays .yr:hover { color: var(--lava-dark); }
+.murat-title { font-family: var(--serif); font-style: italic; font-size: 2.4rem; color: var(--lava-dark); text-decoration: underline; text-underline-offset: 6px; }
+@media (max-width: 760px) { .work-grid { grid-template-columns: 1fr; } }
+
+.waves img, .rays img { mix-blend-mode: multiply; }
